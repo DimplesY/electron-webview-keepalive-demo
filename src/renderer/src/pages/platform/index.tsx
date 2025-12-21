@@ -22,7 +22,7 @@ export default function Page() {
       webviews.length <= 0
         ? createWebView({
             partition: 'persist:electron-webview-request',
-            src: `https://reactrouter.com/start/data/routing#dynamic-segments`
+            src: `https://messages.google.com/web`
           })
         : Promise.resolve()
 

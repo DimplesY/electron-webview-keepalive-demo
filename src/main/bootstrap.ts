@@ -2,9 +2,12 @@ import { electronApp, is, optimizer } from '@electron-toolkit/utils'
 import { app, BrowserWindow, session, shell } from 'electron'
 import { join } from 'path'
 import icon from '../../resources/icon.png?asset'
+import { registerIPC } from './ipc'
+
+let mainWindow: BrowserWindow
 
 function createWindow(): void {
-  const mainWindow = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 900,
     height: 670,
     show: false,
@@ -80,6 +83,8 @@ async function initialize() {
   setupWebViewRequestInterceptor()
 
   setupAppEventHandlers()
+
+  registerIPC(mainWindow)
 }
 
 export default async function start() {
